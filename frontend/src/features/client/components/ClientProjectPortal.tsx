@@ -195,8 +195,10 @@ export function ClientProjectPortal() {
               {mutation.isPending ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (
+                // El texto va en su propio <span>: un nodo de texto suelto que el
+                // traductor del navegador reemplaza hace que React falle al quitarlo.
                 <>
-                  Ver mi proyecto <ArrowRight className="size-4" />
+                  <span>Ver mi proyecto</span> <ArrowRight className="size-4" />
                 </>
               )}
             </button>
