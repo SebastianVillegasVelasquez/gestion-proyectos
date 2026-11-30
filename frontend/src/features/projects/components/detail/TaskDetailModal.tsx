@@ -299,7 +299,7 @@ export function TaskDetailModal({
               </Field>
               <Field icon={Clock} label="Dedicado">
                 {logged > 0 ? (
-                  `${logged} d`
+                  <span>{`${logged} d`}</span>
                 ) : (
                   <span className="text-muted-foreground">Sin apuntes</span>
                 )}

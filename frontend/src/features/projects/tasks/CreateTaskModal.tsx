@@ -190,15 +190,15 @@ export function CreateTaskModal({
           <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
             {isEdit ? (
               <>
-                <Pencil className="size-4 text-brand-teal" /> Editar tarea
+                <Pencil className="size-4 text-brand-teal" /> <span>Editar tarea</span>
               </>
             ) : isSubtask ? (
               <>
-                <CornerDownRight className="size-4 text-brand-teal" /> Nueva subtarea
+                <CornerDownRight className="size-4 text-brand-teal" /> <span>Nueva subtarea</span>
               </>
             ) : (
               <>
-                <ListPlus className="size-4 text-brand-teal" /> Nueva tarea
+                <ListPlus className="size-4 text-brand-teal" /> <span>Nueva tarea</span>
               </>
             )}
           </h3>

@@ -25,12 +25,12 @@ export function FileDestinationHint({
       <p className="min-w-0">
         Se guarda en <strong className="text-foreground">{workingPlace}</strong>.{" "}
         {destination ? (
-          <>
+          <span>
             Al aprobarse, el archivo final se enlaza en{" "}
             <strong className="break-words text-foreground">{destination.path.join(" › ")}</strong>.
-          </>
+          </span>
         ) : (
-          "Esta tarea aún no tiene carpeta en la estructura del proyecto."
+          <span>Esta tarea aún no tiene carpeta en la estructura del proyecto.</span>
         )}
       </p>
     </div>

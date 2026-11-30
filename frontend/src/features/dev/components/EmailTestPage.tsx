@@ -196,10 +196,10 @@ export function EmailTestPage() {
           className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-brand-gold-dark disabled:cursor-not-allowed disabled:opacity-50"
         >
           {sendManual.isPending ? (
-            "Enviando…"
+            <span>Enviando…</span>
           ) : (
             <>
-              <Send className="size-4" /> Enviar
+              <Send className="size-4" /> <span>Enviar</span>
             </>
           )}
         </button>

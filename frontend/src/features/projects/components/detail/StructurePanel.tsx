@@ -573,11 +573,11 @@ function TreeNode({
           >
             {thirdPartyDelivered ? (
               <>
-                <PackageCheck className="size-2.5" /> entregada
+                <PackageCheck className="size-2.5" /> <span>entregada</span>
               </>
             ) : (
               <>
-                <Hourglass className="size-2.5" /> marcar entregada
+                <Hourglass className="size-2.5" /> <span>marcar entregada</span>
               </>
             )}
           </button>
@@ -1478,11 +1478,11 @@ export function StructurePanel({ projectId }: { projectId: string }) {
         >
           {collapsedIds.size > 0 ? (
             <>
-              <ChevronsUpDown className="size-3.5" /> Expandir todo
+              <ChevronsUpDown className="size-3.5" /> <span>Expandir todo</span>
             </>
           ) : (
             <>
-              <ChevronsDownUp className="size-3.5" /> Colapsar todo
+              <ChevronsDownUp className="size-3.5" /> <span>Colapsar todo</span>
             </>
           )}
         </button>

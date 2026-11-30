@@ -376,10 +376,10 @@ export default function LoginPage() {
                 {loginMutation.isPending ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    Verificando...
+                    <span>Verificando...</span>
                   </>
                 ) : (
-                  "Ingresar"
+                  <span>Ingresar</span>
                 )}
               </button>
             </form>

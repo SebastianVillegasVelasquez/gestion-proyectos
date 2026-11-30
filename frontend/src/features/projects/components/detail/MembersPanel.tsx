@@ -245,7 +245,11 @@ function MemberRow({
                 disabled={removeMember.isPending}
                 className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 disabled:opacity-60 max-lg:min-h-[44px]"
               >
-                {removeMember.isPending ? <Loader2 className="size-3.5 animate-spin" /> : "Quitar"}
+                {removeMember.isPending ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <span>Quitar</span>
+                )}
               </button>
               <button
                 type="button"
