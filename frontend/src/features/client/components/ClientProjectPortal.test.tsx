@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
+import { deferred, underBrowserTranslation } from "@/test/dom-mutations";
 import { ClientProjectPortal } from "./ClientProjectPortal";
 import {
   portalApi,
@@ -46,6 +47,59 @@ const progress: PublicProjectProgress = {
 describe("ClientProjectPortal", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it.each([
+    ["a valid token", "resolve"],
+    ["an invalid token", "reject"],
+  ] as const)(
+    "survives a browser translator rewriting the DOM while submitting %s",
+    async (_label, outcome) => {
+      const d = deferred<PublicProjectProgress>();
+      vi.mocked(portalApi.getProgress).mockReturnValue(d.promise);
+      const { container } = renderPortal();
+
+      await underBrowserTranslation(container, async () => {
+        fireEvent.change(screen.getByPlaceholderText("Pega aquí tu token"), {
+          target: { value: "tok-123" },
+        });
+        fireEvent.click(screen.getByRole("button", { name: /ver mi proyecto/i }));
+        // Con latencia real el spinner llega a pintarse: ahí es donde se quita el
+        // texto "Ver mi proyecto" que el traductor dejó huérfano.
+        await waitFor(() => {
+          expect(screen.getByRole("button")).toBeDisabled();
+        });
+
+        if (outcome === "resolve") {
+          d.resolve(progress);
+          expect(await screen.findByText("Diplomado en Analítica")).toBeInTheDocument();
+        } else {
+          d.reject(new Error("404"));
+          expect(await screen.findByText(/Token no válido o expirado/)).toBeInTheDocument();
+          expect(screen.getByRole("button", { name: /ver mi proyecto/i })).toBeInTheDocument();
+        }
+      });
+    },
+  );
+
+  it("keeps the tabs working while translated (Resumen ⇄ Cronograma)", async () => {
+    vi.mocked(portalApi.getProgress).mockResolvedValue(progress);
+    vi.mocked(portalApi.getSchedule).mockResolvedValue({
+      project_name: "Diplomado en Analítica",
+      items: [],
+    });
+    const { container } = renderPortal();
+
+    await underBrowserTranslation(container, async () => {
+      submitToken("tok-123");
+      await screen.findByText("Diplomado en Analítica");
+      fireEvent.click(screen.getByRole("button", { name: /cronograma/i }));
+      await waitFor(() => {
+        expect(portalApi.getSchedule).toHaveBeenCalledWith("tok-123");
+      });
+      fireEvent.click(screen.getByRole("button", { name: /resumen/i }));
+      expect(await screen.findByText("Resumen automático")).toBeInTheDocument();
+    });
   });
 
   it("asks for the token first and does not fetch on mount", () => {
